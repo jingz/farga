@@ -481,6 +481,8 @@ form input[type=submit], button, .btn {
   /* form controls do not inherit line-height from the UA `font` shorthand */
   line-height: var(--base-line-height);
   min-height: var(--control-h);
+  /* Percentage widths (full-w) include the padding rather than overflowing. */
+  box-sizing: border-box;
   border: 0;
   cursor: pointer;
   border-radius: var(--radius);
@@ -965,8 +967,10 @@ nav.pagination ul li a:hover {
 
 /* Text-entry controls only. Checkboxes and radios are excluded deliberately:
  * they render natively, so padding, a grey fill and --control-h would stretch
- * them into a box that no longer lines up with its label. */
-input:not([type=range]):not([type=checkbox]):not([type=radio]), select, textarea {
+ * them into a box that no longer lines up with its label. Buttons are excluded
+ * because this rule outranks their own styling: a submit input kept the grey
+ * field fill and 6px padding instead of %primary-button. */
+input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset]), select, textarea {
   padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -976,19 +980,13 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]), select, textarea
   min-height: var(--control-h);
   box-sizing: border-box;
 }
-input:not([type=range]):not([type=checkbox]):not([type=radio])[aria-invalid=false], select[aria-invalid=false], textarea[aria-invalid=false] {
+input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset])[aria-invalid=false], select[aria-invalid=false], textarea[aria-invalid=false] {
   border: 1px solid var(--success-color);
 }
-input:not([type=range]):not([type=checkbox]):not([type=radio])[aria-invalid=false] + span, input:not([type=range]):not([type=checkbox]):not([type=radio])[aria-invalid=false] + small, select[aria-invalid=false] + span, select[aria-invalid=false] + small, textarea[aria-invalid=false] + span, textarea[aria-invalid=false] + small {
-  color: var(--success-color);
-}
-input:not([type=range]):not([type=checkbox]):not([type=radio])[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true] {
+input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset])[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true] {
   border: 1px solid var(--danger-color);
 }
-input:not([type=range]):not([type=checkbox]):not([type=radio])[aria-invalid=true] + span, input:not([type=range]):not([type=checkbox]):not([type=radio])[aria-invalid=true] + small, select[aria-invalid=true] + span, select[aria-invalid=true] + small, textarea[aria-invalid=true] + span, textarea[aria-invalid=true] + small {
-  color: var(--danger-color);
-}
-input:not([type=range]):not([type=checkbox]):not([type=radio])::placeholder, select::placeholder, textarea::placeholder {
+input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset])::placeholder, select::placeholder, textarea::placeholder {
   color: var(--text-color-muted);
 }
 
@@ -1054,11 +1052,15 @@ form label:has(small) + label {
   margin-top: 0.25rem;
 }
 form label {
-  /* required marker after the label text, so it is never read as part of the name */
+  /* Required marker after the label text. Absolutely positioned so it cannot
+   * form a line box of its own: the input inside the label is 100% wide, so an
+   * in-flow marker wraps to a third line and pushes the hint 22px down instead
+   * of 4. With no offsets it keeps its static position, right after the text. */
 }
 form label:has([required])::after, form label.required::after {
   content: " *";
   color: var(--danger-color);
+  position: absolute;
 }
 form label small {
   font-family: var(--sans-serif-fonts);
@@ -1221,18 +1223,20 @@ input[type=file][disabled]::file-selector-button {
   box-sizing: border-box;
 }
 
-.field-error {
-  display: block;
-  margin: -0.5rem 0 0.75rem;
-  color: var(--danger-color);
-  font-size: 0.75rem;
-}
-
-/* Helper text under a control, referenced with aria-describedby. */
 .field-hint {
   display: block;
   margin-top: 0.25rem;
   color: var(--text-color-muted);
+  font-size: var(--fs-1);
+}
+
+/* The message for a rejected field. Styled by class rather than by position:
+ * an invalid input's first sibling is not always its message, and a field can
+ * carry a hint and an error at once. */
+.field-error {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--danger-color);
   font-size: var(--fs-1);
 }
 

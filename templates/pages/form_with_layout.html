@@ -267,13 +267,13 @@
         <p>
           <label for="err-email">Email address</label>
           <input id="err-email" name="email" type="email" value="jane@" aria-invalid="true" aria-describedby="err-email-message">
-          <small id="err-email-message" class="field-hint">Enter a complete address, like jane@example.com.</small>
+          <small id="err-email-message" class="field-error">Enter a complete address, like jane@example.com.</small>
         </p>
 
         <p>
           <label for="err-postcode">Postcode</label>
           <input id="err-postcode" name="postcode" type="text" aria-invalid="true" aria-describedby="err-postcode-message" autocomplete="postal-code">
-          <small id="err-postcode-message" class="field-hint">Postcode is required.</small>
+          <small id="err-postcode-message" class="field-error">Postcode is required.</small>
         </p>
 
         <footer class="actions">
@@ -294,9 +294,11 @@
       <hgroup>
         <h3>Required, hint and error together</h3>
         <p>
-          The asterisk is decorative — <code>required</code> is what assistive tech reports — and it depends on the
-          label's shape, because CSS cannot follow a <code>for</code> attribute. The hint and the error differ by more
-          than colour: one explains, the other says what went wrong.
+          The asterisk is decoration — <code>required</code> is what assistive tech reports — and it follows the label's
+          shape, because CSS cannot follow a <code>for</code> attribute: a wrapping label picks it up from
+          <code>required</code> alone, a sibling label needs <code>class="required"</code>. The hint explains before the fact
+          in muted text; the error says what went wrong, in the danger colour and with
+          <code>.field-error</code> rather than by being the next element after the input.
         </p>
       </hgroup>
 
@@ -307,13 +309,14 @@
             Email
             <input name="email" type="email" autocomplete="email" required aria-describedby="anatomy-email-hint">
           </label>
-          <small id="anatomy-email-hint" class="field-hint">A wrapping label picks the marker up from <code>required</code>. We send a confirmation link.</small>
+          <small id="anatomy-email-hint" class="field-hint">We send a confirmation link.</small>
         </p>
 
         <p>
           <label for="anatomy-phone" class="required">Phone</label>
-          <input id="anatomy-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="anatomy-phone-hint">
-          <small id="anatomy-phone-hint" class="field-hint">A sibling label needs <code>class="required"</code>: there is no selector for the label whose target is required.</small>
+          <input id="anatomy-phone" name="phone" type="tel" autocomplete="tel" aria-invalid="true" aria-describedby="anatomy-phone-hint anatomy-phone-error">
+          <small id="anatomy-phone-hint" class="field-hint">Include the country code.</small>
+          <small id="anatomy-phone-error" class="field-error">That number is too short.</small>
         </p>
       </form>
       {% endset %}

@@ -24,6 +24,8 @@ $btn-padding-large: 12px 16px;
   /* form controls do not inherit line-height from the UA `font` shorthand */
   line-height: var(--base-line-height);
   min-height: var(--control-h);
+  /* Percentage widths (full-w) include the padding rather than overflowing. */
+  box-sizing: border-box;
   border: 0;
   cursor: pointer;
   border-radius: var(--radius);

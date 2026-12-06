@@ -12,8 +12,8 @@ built, extended and shipped.
 
 | Artifact | Contents | Raw | gzip -9 | brotli -q11 |
 |---|---|---|---|---|
-| `site/assets/farga.css` | core components — the file consumers take | 35.8 kB | 7.2 kB | 6.2 kB |
-| `site/assets/farga.all.css` | core plus the opt-in utility classes and the rest of the palette | 62.1 kB | 13.2 kB | 10.6 kB |
+| `site/assets/farga.css` | core components — the file consumers take | 35.4 kB | 7.1 kB | 6.2 kB |
+| `site/assets/farga.all.css` | core plus the opt-in utility classes and the rest of the palette | 62.2 kB | 13.4 kB | 10.8 kB |
 
 `farga.css` is minified by the build (`sass --style=compressed`), so it has no separate
 minification step; `farga.all.css` is deliberately left readable. Compression is the
@@ -192,6 +192,8 @@ definition of "ready to commit". It is a linter, not a substitute for looking at
   `inherit` — one radius per tier, so a control never disagrees with the control beside it
 - no literal `box-shadow`; elevation comes from `--shadow-*`
 - no literal colour outside a token partial (`_*.scss`)
+- the size tables in `README.md` and this file still match the built bundles, so the published
+  numbers cannot drift away from the artifacts
 
 If a rule is wrong, fix `check.py` — do not weaken it silently and do not add a component to
 an allow-list to make it pass.

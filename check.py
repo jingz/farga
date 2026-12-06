@@ -15,6 +15,7 @@ screen reader. It is the linter, run after every build:
 import colorsys
 import pathlib
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 
@@ -211,6 +212,35 @@ def check_contrast():
 
 LITERAL_COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\(")
 
+BUNDLES = [("site/assets/farga.css", "farga.css"),
+           ("site/assets/farga.all.css", "farga.all.css")]
+DOCS = ["README.md", "AGENTS.md"]
+
+
+def check_documented_sizes():
+    """The size tables in the docs are claims about the build; verify them."""
+    actual = {}
+    for path, name in BUNDLES:
+        data = (ROOT / path).read_bytes()
+        actual[name] = (f"{len(data) / 1000:.1f} kB",
+                        f"{len(subprocess.run(['gzip', '-9', '-c', str(ROOT / path)],
+                                             capture_output=True).stdout) / 1000:.1f} kB",
+                        f"{len(subprocess.run(['brotli', '-q', '11', '-c', str(ROOT / path)],
+                                             capture_output=True).stdout) / 1000:.1f} kB")
+    for doc in DOCS:
+        text = (ROOT / doc).read_text()
+        for _, name in BUNDLES:
+            row = re.search(r"^\|.*%s.*\|\s*([\d.]+ kB)\s*\|\s*([\d.]+ kB)\s*\|\s*([\d.]+ kB)\s*\|"
+                            % re.escape(name), text, re.M)
+            if not row:
+                failures.append(f"{doc}: no size row for {name} — add one or fix the table")
+                continue
+            claimed = row.groups()
+            if claimed != actual[name]:
+                failures.append(
+                    f"{doc}: {name} sizes are stale — documented {', '.join(claimed)}, "
+                    f"built {', '.join(actual[name])}")
+
 
 def check_system_rules():
     for path in sorted(SCSS.glob("*.scss")):
@@ -236,6 +266,7 @@ def main():
     pages = check_pages()
     check_contrast()
     check_system_rules()
+    check_documented_sizes()
 
     for message in warnings:
         print(f"warning: {message}")

@@ -296,9 +296,10 @@
     <hgroup>
       <h2>Validation states and actions</h2>
       <p>
-        <code>aria-invalid="true"</code> marks a rejected field and <code>aria-invalid="false"</code> a valid one;
-        the message that follows inherits the same colour. A required control is marked with <code>*</code> from the
-        <code>required</code> attribute alone.
+        <code>aria-invalid="true"</code> marks a rejected field and <code>aria-invalid="false"</code> a valid one:
+        the input's border changes with the state. The message carries the meaning, and it is a
+        <code>.field-error</code> (danger) or a <code>.field-hint</code> (muted) — not simply the next element after the
+        input, which breaks as soon as a field has a hint and an error at once.
       </p>
     </hgroup>
 
@@ -329,7 +330,7 @@
         <p>
           <label for="error-field">Email</label>
           <input id="error-field" type="email" name="email" value="jane@" aria-invalid="true" aria-describedby="error-field-message">
-          <small id="error-field-message" class="field-hint">Enter a complete email address.</small>
+          <small id="error-field-message" class="field-error">Enter a complete email address.</small>
         </p>
       </div>
 

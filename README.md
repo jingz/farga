@@ -13,8 +13,8 @@ the rest. No JavaScript ships, and a consumer never runs `sass`.
 
 | Artifact | Contents | Raw | gzip -9 | brotli -q11 |
 |---|---|---|---|---|
-| `site/assets/farga.css` | core components — the file most consumers take | 35.8 kB | 7.2 kB | 6.2 kB |
-| `site/assets/farga.all.css` | core plus the utility classes and the rest of the palette | 62.1 kB | 13.2 kB | 10.6 kB |
+| `site/assets/farga.css` | core components — the file most consumers take | 35.4 kB | 7.1 kB | 6.2 kB |
+| `site/assets/farga.all.css` | core plus the utility classes and the rest of the palette | 62.2 kB | 13.4 kB | 10.8 kB |
 
 `farga.css` is minified by the build; `farga.all.css` is left readable. Both are committed, so
 consumption is a copy, not a build.
@@ -153,7 +153,8 @@ checks every built page for duplicate ids, images without `alt`, table headers w
 anchors without `href`, controls without a label, fieldsets without a legend, wrong input types
 and missing `autocomplete`; the token set for 11 contrast pairs in **both** light and dark; and
 the component rules — one radius per tier, elevation only from `--shadow-*`, and no literal
-colour outside the token partials.
+colour outside the token partials — and that the size table above still matches the build, so
+the numbers cannot drift away from the artifacts.
 
 It is a linter, not a substitute for looking at the page. Keyboard traversal, a screen reader,
 the 320px reflow pass and whether the copy makes sense are still manual.

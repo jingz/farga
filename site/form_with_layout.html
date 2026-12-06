@@ -525,13 +525,13 @@
         <p>
           <label for="err-email">Email address</label>
           <input id="err-email" name="email" type="email" value="jane@" aria-invalid="true" aria-describedby="err-email-message">
-          <small id="err-email-message" class="field-hint">Enter a complete address, like jane@example.com.</small>
+          <small id="err-email-message" class="field-error">Enter a complete address, like jane@example.com.</small>
         </p>
 
         <p>
           <label for="err-postcode">Postcode</label>
           <input id="err-postcode" name="postcode" type="text" aria-invalid="true" aria-describedby="err-postcode-message" autocomplete="postal-code">
-          <small id="err-postcode-message" class="field-hint">Postcode is required.</small>
+          <small id="err-postcode-message" class="field-error">Postcode is required.</small>
         </p>
 
         <footer class="actions">
@@ -563,13 +563,13 @@
         &lt;p&gt;
           &lt;label for=&#34;err-email&#34;&gt;Email address&lt;/label&gt;
           &lt;input id=&#34;err-email&#34; name=&#34;email&#34; type=&#34;email&#34; value=&#34;jane@&#34; aria-invalid=&#34;true&#34; aria-describedby=&#34;err-email-message&#34;&gt;
-          &lt;small id=&#34;err-email-message&#34; class=&#34;field-hint&#34;&gt;Enter a complete address, like jane@example.com.&lt;/small&gt;
+          &lt;small id=&#34;err-email-message&#34; class=&#34;field-error&#34;&gt;Enter a complete address, like jane@example.com.&lt;/small&gt;
         &lt;/p&gt;
 
         &lt;p&gt;
           &lt;label for=&#34;err-postcode&#34;&gt;Postcode&lt;/label&gt;
           &lt;input id=&#34;err-postcode&#34; name=&#34;postcode&#34; type=&#34;text&#34; aria-invalid=&#34;true&#34; aria-describedby=&#34;err-postcode-message&#34; autocomplete=&#34;postal-code&#34;&gt;
-          &lt;small id=&#34;err-postcode-message&#34; class=&#34;field-hint&#34;&gt;Postcode is required.&lt;/small&gt;
+          &lt;small id=&#34;err-postcode-message&#34; class=&#34;field-error&#34;&gt;Postcode is required.&lt;/small&gt;
         &lt;/p&gt;
 
         &lt;footer class=&#34;actions&#34;&gt;
@@ -584,9 +584,11 @@
       <hgroup>
         <h3>Required, hint and error together</h3>
         <p>
-          The asterisk is decorative — <code>required</code> is what assistive tech reports — and it depends on the
-          label's shape, because CSS cannot follow a <code>for</code> attribute. The hint and the error differ by more
-          than colour: one explains, the other says what went wrong.
+          The asterisk is decoration — <code>required</code> is what assistive tech reports — and it follows the label's
+          shape, because CSS cannot follow a <code>for</code> attribute: a wrapping label picks it up from
+          <code>required</code> alone, a sibling label needs <code>class="required"</code>. The hint explains before the fact
+          in muted text; the error says what went wrong, in the danger colour and with
+          <code>.field-error</code> rather than by being the next element after the input.
         </p>
       </hgroup>
 
@@ -599,13 +601,14 @@
             Email
             <input name="email" type="email" autocomplete="email" required aria-describedby="anatomy-email-hint">
           </label>
-          <small id="anatomy-email-hint" class="field-hint">A wrapping label picks the marker up from <code>required</code>. We send a confirmation link.</small>
+          <small id="anatomy-email-hint" class="field-hint">We send a confirmation link.</small>
         </p>
 
         <p>
           <label for="anatomy-phone" class="required">Phone</label>
-          <input id="anatomy-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="anatomy-phone-hint">
-          <small id="anatomy-phone-hint" class="field-hint">A sibling label needs <code>class="required"</code>: there is no selector for the label whose target is required.</small>
+          <input id="anatomy-phone" name="phone" type="tel" autocomplete="tel" aria-invalid="true" aria-describedby="anatomy-phone-hint anatomy-phone-error">
+          <small id="anatomy-phone-hint" class="field-hint">Include the country code.</small>
+          <small id="anatomy-phone-error" class="field-error">That number is too short.</small>
         </p>
       </form>
       
@@ -619,13 +622,14 @@
             Email
             &lt;input name=&#34;email&#34; type=&#34;email&#34; autocomplete=&#34;email&#34; required aria-describedby=&#34;anatomy-email-hint&#34;&gt;
           &lt;/label&gt;
-          &lt;small id=&#34;anatomy-email-hint&#34; class=&#34;field-hint&#34;&gt;A wrapping label picks the marker up from &lt;code&gt;required&lt;/code&gt;. We send a confirmation link.&lt;/small&gt;
+          &lt;small id=&#34;anatomy-email-hint&#34; class=&#34;field-hint&#34;&gt;We send a confirmation link.&lt;/small&gt;
         &lt;/p&gt;
 
         &lt;p&gt;
           &lt;label for=&#34;anatomy-phone&#34; class=&#34;required&#34;&gt;Phone&lt;/label&gt;
-          &lt;input id=&#34;anatomy-phone&#34; name=&#34;phone&#34; type=&#34;tel&#34; autocomplete=&#34;tel&#34; aria-describedby=&#34;anatomy-phone-hint&#34;&gt;
-          &lt;small id=&#34;anatomy-phone-hint&#34; class=&#34;field-hint&#34;&gt;A sibling label needs &lt;code&gt;class=&#34;required&#34;&lt;/code&gt;: there is no selector for the label whose target is required.&lt;/small&gt;
+          &lt;input id=&#34;anatomy-phone&#34; name=&#34;phone&#34; type=&#34;tel&#34; autocomplete=&#34;tel&#34; aria-invalid=&#34;true&#34; aria-describedby=&#34;anatomy-phone-hint anatomy-phone-error&#34;&gt;
+          &lt;small id=&#34;anatomy-phone-hint&#34; class=&#34;field-hint&#34;&gt;Include the country code.&lt;/small&gt;
+          &lt;small id=&#34;anatomy-phone-error&#34; class=&#34;field-error&#34;&gt;That number is too short.&lt;/small&gt;
         &lt;/p&gt;
       &lt;/form&gt;
       </pre>
